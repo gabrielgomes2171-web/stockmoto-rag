@@ -1,8 +1,8 @@
-﻿# StockMoto – Agente RAG (Machine Learning · Trabalho extra)
+# StockMoto – Agente RAG (Machine Learning · Trabalho extra)
 
 Chatbot de terminal que responde dúvidas sobre o **StockMoto** (sistema de estoque, vendas e
 oficina para lojas de motos) usando **RAG**: o FAQ do projeto é dividido em chunks, salvo no
-**ChromaDB**, e a cada pergunta os trechos mais relevantes são enviados a um LLM (**Llama 3.3 70B via API do Groq**),
+**ChromaDB**, e a cada pergunta os trechos mais relevantes são enviados a um LLM (**GPT-OSS 120B via API do Groq**),
 que responde apenas com base neles.
 
 **Aluno:** Gabriel Gomes da Silva · Turma 4A
@@ -20,7 +20,7 @@ que responde apenas com base neles.
 |---|---|---|
 | `faq_stockmoto.md` | FAQ do projeto StockMoto (24 perguntas e respostas em 6 seções) | C5 |
 | `01_indexar_faq.py` | Lê o FAQ, divide em chunks com overlap (600 / 150 caracteres), faz `upsert` no ChromaDB e roda uma busca semântica de teste | C1, C2 |
-| `02_chat_rag.py` | Chat no terminal: retrieve → augment → geração com Groq (Llama 3.3), com histórico da conversa | C3 |
+| `02_chat_rag.py` | Chat no terminal: retrieve → augment → geração com Groq (GPT-OSS 120B), com histórico da conversa | C3 |
 | `02_chat_rag.py` → `SYSTEM_PROMPT` | Persona "Moto" + regras anti-alucinação (só responde com o FAQ) | C4 |
 | `requirements.txt`, `.env.example` | Dependências e modelo de configuração (a chave fica só no `.env`, que não vai para o GitHub) | C5 |
 
@@ -70,7 +70,7 @@ No chat: `limpar` apaga o histórico e `sair` encerra.
 2. **Banco vetorial:** cada chunk vira um embedding (modelo padrão do ChromaDB, `all-MiniLM-L6-v2`, roda local) e é salvo com `upsert` em `./chroma_db`.
 3. **Retrieve:** a pergunta do usuário é transformada em embedding e o ChromaDB retorna os 3 chunks mais próximos (distância de cosseno).
 4. **Augment:** os chunks entram no prompt como "CONTEXTO DO FAQ (única fonte permitida)".
-5. **Geração:** o modelo `llama-3.3-70b-versatile` (Groq) recebe o system prompt, o histórico das últimas 6 trocas e o prompt com contexto, com temperatura 0,1.
+5. **Geração:** o modelo `openai/gpt-oss-120b` (Groq) recebe o system prompt, o histórico das últimas 6 trocas e o prompt com contexto, com temperatura 0,1.
 
 ## Segurança
 

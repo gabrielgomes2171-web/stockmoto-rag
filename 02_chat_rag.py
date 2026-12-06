@@ -20,7 +20,7 @@ from groq import Groq
 load_dotenv()
 
 API_KEY = os.getenv("GROQ_API_KEY")
-MODELO = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+MODELO = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 CHROMA_DIR = os.getenv("CHROMA_DIR", "chroma_db")
 COLLECTION = os.getenv("CHROMA_COLLECTION", "faq_stockmoto")
 TOP_K = 3                # quantos trechos do FAQ entram no contexto
@@ -124,7 +124,11 @@ def main() -> None:
             print("Moto: Histórico apagado.")
             continue
 
-        trechos = retrieve(colecao, pergunta)          # 1) retrieve
+        # perguntas curtas de continuação ("E o Pro?") usam também a pergunta anterior na busca
+        anterior = historico[-2]["content"] if historico else ""
+        consulta = f"{anterior} {pergunta}" if anterior and len(pergunta) < 40 else pergunta
+
+        trechos = retrieve(colecao, consulta)          # 1) retrieve
         prompt = augment(pergunta, trechos)             # 2) augment
         try:
             resposta = gerar(cliente_ia, historico, prompt)  # 3) generate

@@ -1,0 +1,15 @@
+# segredos - NUNCA enviar
+.env
+
+# ambientes virtuais
+.venv/
+.venv-1/
+venv/
+
+# banco vetorial gerado pelo script 01
+chroma_db/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+AULA.ipynb
